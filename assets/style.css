@@ -46,7 +46,8 @@ nav button { border:0; background:none; cursor:pointer; font-size:1rem; padding:
   padding:5px 14px; border-radius:999px; font-size:.9rem; box-shadow:var(--shadow); white-space:nowrap; }
 
 /* cards & grids */
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr)); gap:16px; }
+.grid > * { min-width:0; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:var(--shadow); transition:.15s; }
 a.card { color:inherit; text-decoration:none; display:block; }
 a.card:hover, .card.hover:hover { transform:translateY(-3px); border-color:var(--accent); }
@@ -54,7 +55,8 @@ a.card:hover, .card.hover:hover { transform:translateY(-3px); border-color:var(-
 .tag { display:inline-block; font-size:.75rem; padding:2px 10px; border-radius:99px; background:var(--accent-soft); color:var(--accent); margin:8px 6px 0 0; }
 .actions { margin-top:12px; display:flex; gap:12px; font-size:.9rem; }
 
-.skill .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.skill .top > span { min-width:0; overflow-wrap:anywhere; }
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
 .skill .em { font-size:1.8rem; display:inline-block; }
 .skill:hover .em { animation:hop .5s; }
 @keyframes hop { 40%{transform:translateY(-10px) rotate(-8deg)} 100%{transform:none} }
@@ -87,3 +89,50 @@ footer { text-align:center; color:var(--muted); font-size:.85rem; padding:30px 0
 .reveal { opacity:0; transform:translateY(14px); transition:.5s; }
 .reveal.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } .bar i { width:var(--w) !important; } }
+
+/* ---- 技能卡動畫場景 ---- */
+.scene { background:var(--accent-soft); border-radius:12px; margin-bottom:12px; height:96px; display:grid; place-items:center; overflow:hidden; }
+.sc { width:100%; height:100%; }
+.sc .st { stroke:var(--accent); stroke-width:2; }
+.sc .f0 { fill:var(--card); } .sc .f2 { fill:var(--card); } .sc .fa { fill:var(--accent); }
+.sc * { transform-box:fill-box; transform-origin:center; }
+.top > span { min-width:0; overflow-wrap:anywhere; }
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
+.skill .em { font-size:1.2rem; }
+/* bake */
+.dough { animation:rise 3s ease-in-out infinite; transform-origin:50% 100%; }
+@keyframes rise { 0%{transform:scale(.7,.55)} 70%,100%{transform:scale(1.25,1.35)} }
+.steam { fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round; animation:steam 2.4s ease-in infinite; opacity:0; }
+.s2 { animation-delay:.5s; } .s3 { animation-delay:1s; }
+@keyframes steam { 0%{opacity:0;transform:translateY(8px)} 40%{opacity:.8} 100%{opacity:0;transform:translateY(-8px)} }
+/* piano */
+.key { fill:var(--card); stroke:var(--line); stroke-width:1.5; animation:press 4s ease-in-out infinite; }
+.blk { fill:var(--fg); opacity:.85; }
+.k0{animation-delay:0s}.k1{animation-delay:.5s}.k2{animation-delay:1s}.k3{animation-delay:1.5s}.k4{animation-delay:2s}.k5{animation-delay:2.5s}.k6{animation-delay:3s}.k7{animation-delay:3.5s}
+@keyframes press { 0%,12%,100%{fill:var(--card);transform:none} 4%{fill:var(--accent);transform:translateY(3px)} }
+.note { fill:var(--accent); font-size:16px; animation:float 3s ease-in infinite; opacity:0; } .n2 { animation-delay:1.4s; }
+@keyframes float { 0%{opacity:0;transform:translateY(8px)} 30%{opacity:1} 100%{opacity:0;transform:translateY(-10px)} }
+/* ai */
+.nd { fill:var(--accent); animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:.55} 50%{transform:scale(1.5);opacity:1} }
+.ln line { stroke:var(--accent); stroke-width:1; opacity:.28; }
+/* sem */
+.beam { stroke:var(--accent); stroke-width:2; stroke-dasharray:3 2; }
+.sweep { stroke:var(--accent); stroke-width:2; animation:sweep 2.8s linear infinite; }
+@keyframes sweep { from{transform:translateX(0)} to{transform:translateX(100px)} }
+/* web */
+.bx { fill:var(--accent); opacity:0; animation:fade 3s ease-in-out infinite; }
+.blk2 { animation-delay:.5s; } .blk3 { animation-delay:1s; }
+@keyframes fade { 0%{opacity:0;transform:translateY(5px)} 25%,80%{opacity:.75;transform:none} 100%{opacity:0} }
+/* pm */
+.card { fill:var(--accent); animation:slide 4s ease-in-out infinite; } .c2 { animation-delay:1s; opacity:.7; }
+@keyframes slide { 0%,15%{transform:translateX(0)} 40%,60%{transform:translateX(56px)} 85%,100%{transform:translateX(112px)} }
+/* cad */
+.cube { animation:spin 4s ease-in-out infinite; }
+@keyframes spin { 0%,100%{transform:scaleX(1)} 50%{transform:scaleX(.45)} }
+/* python */
+.code { fill:var(--accent); transform-origin:left center; animation:type 4s steps(14) infinite; opacity:.8; }
+.cl2{animation-delay:.4s}.cl3{animation-delay:.8s}.cl4{animation-delay:1.2s}
+@keyframes type { 0%{transform:scaleX(0)} 45%,90%{transform:scaleX(1)} 100%{transform:scaleX(0)} }
+.cursor { fill:var(--fg); animation:blink 1s steps(2) infinite; }
+@keyframes blink { 50%{opacity:0} }

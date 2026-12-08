@@ -17,14 +17,14 @@ window.SITE = {
 
   /* level 是大概的自評值,可自行調整 */
   skills: [
-    { name: "Python / 資料處理", level: 80, emoji: "🐍" },
-    { name: "AI / 電腦視覺", level: 70, emoji: "🧠" },
-    { name: "材料分析 (SEM / EDS)", level: 70, emoji: "🔬" },
-    { name: "全端開發 (ASP.NET / Angular)", level: 55, emoji: "🌐" },
-    { name: "專案管理", level: 70, emoji: "📋" },
-    { name: "3D 建模 (SolidWorks)", level: 65, emoji: "🧊" },
-    { name: "烘焙", level: 75, emoji: "🥐" },
-    { name: "鋼琴", level: 60, emoji: "🎹" },
+    { scene: "python", name: "Python / 資料處理", level: 80, emoji: "🐍" },
+    { scene: "ai", name: "AI / 電腦視覺", level: 70, emoji: "🧠" },
+    { scene: "sem", name: "材料分析 (SEM / EDS)", level: 70, emoji: "🔬" },
+    { scene: "web", name: "全端開發 (ASP.NET / Angular)", level: 55, emoji: "🌐" },
+    { scene: "pm", name: "專案管理", level: 70, emoji: "📋" },
+    { scene: "cad", name: "3D 建模 (SolidWorks)", level: 65, emoji: "🧊" },
+    { scene: "bake", name: "烘焙", level: 75, emoji: "🥐" },
+    { scene: "piano", name: "鋼琴", level: 60, emoji: "🎹" },
   ],
 
   work: [
@@ -61,12 +61,12 @@ window.SITE = {
       tags: ["材料", "SEM/EDS", "Python", "OpenCV"] },
     { title: "接駁車到站偵測(泰國)", desc: "戶外邊緣電腦視覺系統:偵測偏遠道路上的接駁車並即時推播給學生。輕量模型、硬體選型到現場安裝都自己完成。",
       tags: ["邊緣 AI", "電腦視覺", "硬體"] },
-    { title: "EduTailor 線上教育平台", desc: "AI 個人化線上學習平台與商業模式,在葡萄牙歐洲創新學院與國際團隊共同完成。",
-      tags: ["AI", "Web", "創業"],
+    { title: "EduTailor 線上教育平台", desc: "參加葡萄牙 European Innovation Academy (EIA) 歐洲創新創業競賽,與台、美、卡達組成的國際團隊,從零做出 AI 個人化線上學習平台並設計商業模式。",
+      tags: ["AI", "Web", "創業競賽"],
       demo: "https://app.notion.com/p/Portfolio-and-Certificates_Hsieh-Yun-Jhen-31ea3e08d24480c487dac8817840511f", demoLabel: "看 Portfolio" },
-    { title: "梅花鹿園數位導覽系統", desc: "Digital Guide System for Sika Deer Farm。附成果影片與成果報告。",
+    { title: "梅花鹿園數位導覽系統", desc: "Digital Guide System for Sika Deer Farm。我負責 coding、數學運算與海報製作;附成果影片與成果報告。",
       tags: ["導覽系統", "專題"], demo: "https://youtu.be/qP9mNWxAPAk", demoLabel: "成果影片" },
-    { title: "車牌辨識系統", desc: "License Plate Recognition System。附成果影片。",
+    { title: "車牌辨識系統", desc: "License Plate Recognition System。我負責 coding、數學運算與海報製作;附成果影片。",
       tags: ["AI", "影像辨識"], demo: "https://youtu.be/NgySupmsR1Q", demoLabel: "成果影片" },
     { title: "分帳計算器", desc: "服務費、小費、各吃各的,自動算出最少轉帳次數。", tags: ["JavaScript"],
       demo: "https://hyj11111.github.io/everyday-tools/split-bill/", repo: "https://github.com/hyj11111/everyday-tools" },
@@ -79,8 +79,8 @@ window.SITE = {
   ],
 
   articles: [
-    { date: "2026-07-28", title: "研討會摘要獲 TMS 2027 年會接受",
-      summary: "Effect of Annealing on Microstructure in a Zr-Based Thin-Film Metallic Glass Diffusion Barrier and Interfacial Reactions during Cu/Sn/Cu Thermocompression Bonding — 將於 2027 年 3 月美國奧蘭多 TMS 年會的 Phase Stability, Phase Transformations, and Reactive Phase Formation in Electronic Materials XXVI 場次發表。",
+    { date: "2026-07-28", title: "第一作者摘要獲 TMS 2027 年會接受",
+      summary: "第一作者。Effect of Annealing on Microstructure in a Zr-Based Thin-Film Metallic Glass Diffusion Barrier and Interfacial Reactions during Cu/Sn/Cu Thermocompression Bonding — 將於 2027 年 3 月美國奧蘭多 TMS 年會的 Phase Stability, Phase Transformations, and Reactive Phase Formation in Electronic Materials XXVI 場次發表。",
       href: "#" },
   ],
 

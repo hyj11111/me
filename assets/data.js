@@ -1,13 +1,13 @@
 /* ============================================================
    個人網站內容都在這個檔案。改完存檔、重新整理就會生效。
-   標示「待補」的地方請換成你自己的資料。
    ============================================================ */
 window.SITE = {
   name: "yun",
   nick: "hyj11111",
   tagline: "白天跟薄膜和 AI 模型過招,晚上跟烤箱和鋼琴培養感情 🥐🎹",
-  bio: "中興大學的研究生,研究材料,也寫程式、訓練模型。專案做得認真,吐司也烤得認真;" +
-       "習慣先把流程畫清楚再動手,不管是 3D 圖、AI 專案還是一爐麵包。歡迎來聊聊!",
+  bio: "中興大學碩士生,逢甲大學人工智慧學士。我活在 AI 軟體和先進封裝材料的交界:" +
+       "用 Python 把 SEM 影像量成數字,在 AMD 做過光罩流程儀表板,也在泰國路邊架過邊緣視覺系統。" +
+       "做專案認真,烤吐司也認真。歡迎來聊聊!",
   mascotLines: ["戳我!", "哎呀~", "別戳啦", "麵包出爐了嗎?", "今天也加油", "給你一顆星 ⭐"],
   links: [
     { label: "GitHub", href: "https://github.com/hyj11111", icon: "github" },
@@ -17,22 +17,33 @@ window.SITE = {
 
   /* level 是大概的自評值,可自行調整 */
   skills: [
-    { name: "烘焙", level: 75, emoji: "🥐" },
-    { name: "鋼琴", level: 60, emoji: "🎹" },
-    { name: "AI / 機器學習", level: 70, emoji: "🧠" },
+    { name: "Python / 資料處理", level: 80, emoji: "🐍" },
+    { name: "AI / 電腦視覺", level: 70, emoji: "🧠" },
+    { name: "材料分析 (SEM / EDS)", level: 70, emoji: "🔬" },
+    { name: "全端開發 (ASP.NET / Angular)", level: 55, emoji: "🌐" },
     { name: "專案管理", level: 70, emoji: "📋" },
     { name: "3D 建模 (SolidWorks)", level: 65, emoji: "🧊" },
-    { name: "材料分析 (SEM / EDS)", level: 60, emoji: "🔬" },
-    { name: "數位行銷", level: 50, emoji: "📣" },
+    { name: "烘焙", level: 75, emoji: "🥐" },
+    { name: "鋼琴", level: 60, emoji: "🎹" },
   ],
 
   work: [
-    { org: "待補:公司或單位", period: "待補", role: "實習 / 研究助理", note: "做了什麼、成果是什麼,一兩句話。" },
-    { org: "Chiang Mai Rajabhat University(泰國)", period: "待補", role: "海外交流 / 活動(待補)", note: "請補充內容,例如參與的課程或專案。" },
+    { org: "AMD · 新竹", period: "2026/06 – 2026/08", role: "光罩技術實習生 (Mask Technology Intern)",
+      note: "用 Python 把晶圓廠每日 Excel 報表變成自動化光罩流程追蹤儀表板,人工分析 log 的時間減少 70%;並與晶圓廠介面、佈局團隊一起處理高效能運算晶片下線的 ECO 時程。" },
+    { org: "鼎新電腦 DigiWin Soft · 台中", period: "2024/09 – 2025/04", role: "軟體工程實習生",
+      note: "維護與開發企業系統核心模組(ASP.NET、Angular、關聯式資料庫);建立異常 log 自動監控與資料驗證流程,跨模組資料完整性與系統穩健度提升 30%。" },
+    { org: "Chiang Mai Rajabhat University · 泰國", period: "2025/06 – 2025/08", role: "AI 與硬體感測實習生",
+      note: "設計並部署邊緣電腦視覺系統,偵測偏遠道路上的接駁車並即時通知學生到站;訓練輕量模型、選型接線,並在網路與天氣都不穩的條件下完成戶外節點安裝。" },
+    { org: "Brelyon Taiwan", period: "2024/04 – 2024/08", role: "硬體實習生",
+      note: "精密設備組裝、進料檢驗 (IQC) 與功能驗證。" },
+    { org: "European Innovation Academy · 葡萄牙", period: "2023/07 – 2023/08", role: "國際創業營學員",
+      note: "逢甲從 300 多位申請者中選出 25 人之一;與台、美、卡達組成 5 人團隊,做出 AI 個人化線上學習平台並設計商業模式。" },
   ],
   education: [
-    { org: "國立中興大學", period: "待補 – 至今", role: "碩士 · 待補系所", note: "研究主題:薄膜金屬玻璃擴散阻障層與銅/錫/銅熱壓接合。" },
-    { org: "國立中興大學", period: "待補 – 待補", role: "學士 · 待補系所", note: "GPA / 名次想放再放。" },
+    { org: "國立中興大學 NCHU", period: "2025/09 – 預計 2027 夏", role: "碩士 · 智慧科技與循環經濟學院 產業智慧科技學程",
+      note: "GPA 4.04/4.3,班排 6/25(2025–26);指導教授:林明澤。修課:半導體封裝材料與製程、真空技術、半導體製造模組實作、FE-SEM 檢測與分析實習。" },
+    { org: "逢甲大學 FCU", period: "2021/09 – 2025/06", role: "學士 · 人工智慧技術與應用學士學位學程",
+      note: "修課:工程數學、機器學習、影像辨識、物件導向程式設計。" },
   ],
   certs: [
     "iPAS 機器學習工程師",
@@ -41,17 +52,22 @@ window.SITE = {
     "CSWA (Certified SolidWorks Associate)",
     "PMA 專案管理",
     "Google 數位行銷",
-    "TSMC NTC Training:設備元件與機台基礎",
-    "TOEIC",
+    "TSMC NTC:設備元件與機台基礎 (2026/01)",
+    "TOEIC 705",
   ],
 
   projects: [
-    { title: "梅花鹿園數位導覽系統", desc: "Digital Guide System for Sika Deer Farm。有成果影片與成果報告。(簡介待補)", tags: ["導覽系統", "專題"],
-      demo: "https://youtu.be/qP9mNWxAPAk", demoLabel: "成果影片" },
-    { title: "車牌辨識系統", desc: "License Plate Recognition System。有成果影片。(簡介待補)", tags: ["AI", "影像辨識"],
-      demo: "https://youtu.be/NgySupmsR1Q", demoLabel: "成果影片" },
-    { title: "EduTailor 線上教育平台", desc: "Online Education Platform,詳細內容見 Portfolio。(簡介待補)", tags: ["Web", "教育"],
+    { title: "Zr 基薄膜金屬玻璃擴散阻障層(碩論)", desc: "研究退火如何改變 Zr 基薄膜金屬玻璃阻障層的微結構,以及它對 Cu/Sn/Cu 熱壓接合界面反應與 IMC 成長的影響,對應 2.5D/3D 晶片堆疊的細間距挑戰。用 SEM、EDS 分析界面,並自寫 Python 影像處理量化 IMC 厚度與孔洞比例,量測準確度提升 45%、處理時間縮短 60%。",
+      tags: ["材料", "SEM/EDS", "Python", "OpenCV"] },
+    { title: "接駁車到站偵測(泰國)", desc: "戶外邊緣電腦視覺系統:偵測偏遠道路上的接駁車並即時推播給學生。輕量模型、硬體選型到現場安裝都自己完成。",
+      tags: ["邊緣 AI", "電腦視覺", "硬體"] },
+    { title: "EduTailor 線上教育平台", desc: "AI 個人化線上學習平台與商業模式,在葡萄牙歐洲創新學院與國際團隊共同完成。",
+      tags: ["AI", "Web", "創業"],
       demo: "https://app.notion.com/p/Portfolio-and-Certificates_Hsieh-Yun-Jhen-31ea3e08d24480c487dac8817840511f", demoLabel: "看 Portfolio" },
+    { title: "梅花鹿園數位導覽系統", desc: "Digital Guide System for Sika Deer Farm。附成果影片與成果報告。",
+      tags: ["導覽系統", "專題"], demo: "https://youtu.be/qP9mNWxAPAk", demoLabel: "成果影片" },
+    { title: "車牌辨識系統", desc: "License Plate Recognition System。附成果影片。",
+      tags: ["AI", "影像辨識"], demo: "https://youtu.be/NgySupmsR1Q", demoLabel: "成果影片" },
     { title: "分帳計算器", desc: "服務費、小費、各吃各的,自動算出最少轉帳次數。", tags: ["JavaScript"],
       demo: "https://hyj11111.github.io/everyday-tools/split-bill/", repo: "https://github.com/hyj11111/everyday-tools" },
     { title: "番茄鐘", desc: "可自訂時間、桌面通知、記錄今天完成幾個番茄。", tags: ["JavaScript"],
@@ -63,8 +79,8 @@ window.SITE = {
   ],
 
   articles: [
-    { date: "2026-07-28", title: "會議摘要獲接受(共同作者)",
-      summary: "Effect of Annealing on Microstructure in a Zr-Based Thin-Film Metallic Glass Diffusion Barrier and Interfacial Reactions during Cu/Sn/Cu Thermocompression Bonding — 於研討會 Phase Stability, Phase Transformations, and Reactive Phase Formation in Electronic Materials XXVI 發表。",
+    { date: "2026-07-28", title: "研討會摘要獲 TMS 2027 年會接受",
+      summary: "Effect of Annealing on Microstructure in a Zr-Based Thin-Film Metallic Glass Diffusion Barrier and Interfacial Reactions during Cu/Sn/Cu Thermocompression Bonding — 將於 2027 年 3 月美國奧蘭多 TMS 年會的 Phase Stability, Phase Transformations, and Reactive Phase Formation in Electronic Materials XXVI 場次發表。",
       href: "#" },
   ],
 

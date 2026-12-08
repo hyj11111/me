@@ -64,7 +64,7 @@
       const hue = i => `linear-gradient(135deg,hsl(${(i * 47 + 150) % 360} 55% 55%),hsl(${(i * 47 + 200) % 360} 60% 40%))`;
       let n = 0;
       main.innerHTML = `<h1>Albums</h1>${S.albums.map(al => `<h2>${esc(al.title)} <span class="muted" style="font-weight:400;font-size:.9rem">${esc(al.date)}</span></h2>
-        <div class="photos">${al.photos.map(p => { const i = n++; return `<div class="photo reveal" data-src="${esc(p.src)}" data-bg="${hue(i)}" data-alt="${esc(p.alt)}">
+        ${al.photos.length ? '' : '<p class="muted">照片整理中 📷</p>'}<div class="photos">${al.photos.map(p => { const i = n++; return `<div class="photo reveal" data-src="${esc(p.src)}" data-bg="${hue(i)}" data-alt="${esc(p.alt)}">
           ${p.src ? `<img loading="lazy" src="${esc(root + p.src)}" alt="${esc(p.alt)}">` : `<div class="ph" style="background:${hue(i)}">${esc(p.alt)}</div>`}</div>`; }).join('')}</div>`).join('')}
         <div class="lb" id="lb"></div>`;
       const lb = $('#lb');
@@ -81,7 +81,7 @@
   function projectCard(p) {
     return `<div class="card hover reveal"><h3>${esc(p.title)}</h3><div class="muted">${esc(p.desc)}</div>
       <div>${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="actions">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">線上試用 ↗</a>` : ''}
+      <div class="actions">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(p.demoLabel || '線上試用')} ↗</a>` : ''}
       ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">原始碼</a>` : ''}</div></div>`;
   }
 

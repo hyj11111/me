@@ -7,7 +7,7 @@
   const pages = [['home', '', 'Home'], ['career', 'career/', 'Career'], ['projects', 'projects/', 'Projects'],
                  ['articles', 'articles/', 'Articles'], ['albums', 'albums/', 'Albums']];
   const nav = document.createElement('nav');
-  nav.innerHTML = pages.map(([k, p, t]) => `<a href="${root}${p}" class="${k === page ? 'on' : ''}">${t}</a>`).join('') +
+  nav.innerHTML = pages.map(([k, p, t]) => `<a href="${root}${p}index.html" class="${k === page ? 'on' : ''}">${t}</a>`).join('') +
     '<button id="theme" title="切換深淺色" aria-label="切換深淺色">◐</button>';
   document.body.prepend(nav);
   const setTheme = t => { try { t ? localStorage.setItem('theme', t) : localStorage.removeItem('theme'); } catch {} t ? document.documentElement.dataset.theme = t : delete document.documentElement.dataset.theme; };
@@ -44,7 +44,7 @@
           <div class="bar"><i style="--w:${s.level}%"></i></div></div>`).join('')}</div>
         <h2>Projects</h2>
         <div class="grid">${S.projects.slice(0, 3).map(projectCard).join('')}</div>
-        <p><a href="${root}projects/">看全部專案 →</a></p>`;
+        <p><a href="${root}projects/index.html">看全部專案 →</a></p>`;
       stage();
     },
     career() {
@@ -106,7 +106,7 @@
         <circle cx="47" cy="15" r="2.2" fill="#ff7b72"/><circle cx="55" cy="15" r="2.2" fill="#f7c948"/><circle cx="63" cy="15" r="2.2" fill="#5ed17a"/>
         <rect class="blk1 bx" x="46" y="30" width="108" height="9" rx="3"/><rect class="blk2 bx" x="46" y="44" width="50" height="20" rx="3"/><rect class="blk3 bx" x="104" y="44" width="50" height="20" rx="3"/>`),
       pm: w(`${[0,1,2].map(i => `<rect x="${24 + i * 56}" y="8" width="48" height="64" rx="5" class="f2 st"/>`).join('')}
-        <rect class="card c1" x="30" y="16" width="36" height="12" rx="3"/><rect class="card c2" x="30" y="34" width="36" height="12" rx="3"/>
+        <rect class="kb c1" x="30" y="16" width="36" height="12" rx="3"/><rect class="kb c2" x="30" y="34" width="36" height="12" rx="3"/>
         <rect x="86" y="16" width="36" height="12" rx="3" class="f0"/><rect x="142" y="16" width="36" height="12" rx="3" class="fa" opacity=".6"/>`),
       cad: w(`<g class="cube"><path d="M100 14l34 18v32l-34 14l-34-14v-32z" class="f2 st"/><path d="M100 14v32m0 0l34-14m-34 14l-34-14m34 14v32" class="st" fill="none"/></g>
         <line x1="40" y1="74" x2="160" y2="74" class="st"/><path d="M40 70v8m120-8v8" class="st"/>`),

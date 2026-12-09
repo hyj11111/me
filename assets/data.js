@@ -28,18 +28,18 @@ window.SITE = {
   ],
 
   /* 職涯時間軸。type: work / edu / pub;start、end 為 YYYY-MM(end 含當月);
-     沒有 end 的是單點事件(用 date 欄位或 start);upcoming: true 會顯示成虛線卡片。 */
+     沒有 end 的是單點事件;upcoming: true 會顯示成虛線卡片;logo 填圖片路徑(相對網站根目錄)會取代文字徽章。 */
   career: [
     { type: "pub", org: "TMS 2027 年會", role: "奧蘭多,美國 · 預計發表", start: "2027-03", upcoming: true, badge: "TMS", color: "#b4691f",
       bullets: ["Phase Stability, Phase Transformations, and Reactive Phase Formation in Electronic Materials XXVI 場次。"] },
     { type: "pub", org: "TMS 2027 年會摘要獲接受", role: "第一作者", start: "2026-07", badge: "TMS", color: "#b4691f",
       bullets: ["Effect of Annealing on Microstructure in a Zr-Based Thin-Film Metallic Glass Diffusion Barrier and Interfacial Reactions during Cu/Sn/Cu Thermocompression Bonding"] },
-    { type: "work", org: "AMD", role: "光罩技術實習生 (Mask Technology Intern) · 新竹", start: "2026-06", end: "2026-08", badge: "AMD", color: "#111",
+    { type: "work", org: "AMD", role: "光罩技術實習生 (Mask Technology Intern) · 新竹", start: "2026-06", end: "2026-08", badge: "AMD", color: "#111", logo: "assets/logos/amd.png",
       bullets: ["用 Python 把晶圓廠每日 Excel 報表變成自動化光罩流程追蹤儀表板,人工分析 log 的時間減少 70%。",
                 "與晶圓廠介面、佈局團隊一起處理高效能運算晶片下線的 ECO 時程。"] },
     { type: "edu", org: "TSMC NTC 訓練", role: "設備元件與機台基礎 (Equipment Component & Machine Basics)", start: "2026-01", badge: "TSMC", color: "#c0392b",
       bullets: ["半導體設備元件與機台運作基礎課程。"] },
-    { type: "edu", org: "國立中興大學 NCHU", role: "碩士 · 智慧科技與循環經濟學院 產業智慧科技學程 · 台中", start: "2025-09", end: "2027-06", note: "預計 2027 夏畢業", badge: "中興", color: "#2f6b3a",
+    { type: "edu", org: "國立中興大學 NCHU", role: "碩士 · 智慧科技與循環經濟學院 產業智慧科技學程 · 台中", start: "2025-09", end: "2027-06", note: "預計 2027 夏畢業", badge: "中興", color: "#2f6b3a", logo: "assets/logos/nchu.png",
       bullets: ["GPA 4.04/4.3,班排 6/25(2025–26);指導教授:林明澤。",
                 "碩論:Zr 基薄膜金屬玻璃擴散阻障層於 Cu/Sn/Cu 熱壓接合;自寫 Python 影像處理量化 IMC 厚度與孔洞比例,量測準確度提升 45%、處理時間縮短 60%。",
                 "修課:半導體封裝材料與製程、真空技術、半導體製造模組實作、FE-SEM 檢測與分析實習。"] },

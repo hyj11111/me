@@ -100,7 +100,7 @@
           <div class="ct-top"><span class="ct-tag ${it.type}">${TYPES[it.type]}</span>
             ${it.end ? `<span class="ct-dur">${dur(it.start, it.end)}</span>` : ''}${ongoing ? '<span class="ct-dur on">進行中</span>' : ''}${it.upcoming ? '<span class="ct-dur on">即將</span>' : ''}
             <span class="ct-range">${esc(range)}</span></div>
-          <div class="ct-main"><div class="ct-badge" style="background:${it.color}">${esc(it.badge)}</div>
+          <div class="ct-main">${it.logo ? `<div class="ct-badge logo"><img src="${esc(root + it.logo)}" alt="${esc(it.org)} logo" loading="lazy"></div>` : `<div class="ct-badge" style="background:${it.color}">${esc(it.badge)}</div>`}
             <div><div class="ct-org">${esc(it.org)}</div><div class="ct-role">${esc(it.role)}</div></div></div>
           <ul>${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div></div>`;
     });

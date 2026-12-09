@@ -27,6 +27,20 @@ window.SITE = {
     { scene: "piano", name: "鋼琴", level: 60, emoji: "🎹" },
   ],
 
+  /* 時間軸圖:start / end 為 YYYY-MM(end 含當月);只有 start 的是單點事件;lane: edu / work / prog */
+  timeline: [
+    { lane: "edu",  label: "逢甲大學 學士",       start: "2021-09", end: "2025-06" },
+    { lane: "edu",  label: "中興大學 碩士",       start: "2025-09", end: "2027-06", note: "預計畢業" },
+    { lane: "work", label: "Brelyon 硬體實習",    start: "2024-04", end: "2024-08" },
+    { lane: "work", label: "鼎新電腦 軟體實習",   start: "2024-09", end: "2025-04" },
+    { lane: "work", label: "泰國 邊緣視覺專案",   start: "2025-06", end: "2025-08" },
+    { lane: "work", label: "AMD 光罩實習",        start: "2026-06", end: "2026-08" },
+    { lane: "prog", label: "葡萄牙 EIA 創業營",   start: "2023-07", end: "2023-08" },
+    { lane: "prog", label: "碩論:Zr 基薄膜阻障層", start: "2025-09", end: "2027-06" },
+    { lane: "prog", label: "TMS 摘要獲接受",      start: "2026-07" },
+    { lane: "prog", label: "TMS 2027 年會(奧蘭多)", start: "2027-03" },
+  ],
+
   work: [
     { org: "AMD · 新竹", period: "2026/06 – 2026/08", role: "光罩技術實習生 (Mask Technology Intern)",
       note: "用 Python 把晶圓廠每日 Excel 報表變成自動化光罩流程追蹤儀表板,人工分析 log 的時間減少 70%;並與晶圓廠介面、佈局團隊一起處理高效能運算晶片下線的 ECO 時程。" },
@@ -64,7 +78,7 @@ window.SITE = {
     { title: "EduTailor 線上教育平台", desc: "參加葡萄牙 European Innovation Academy (EIA) 歐洲創新創業競賽,與台、美、卡達組成的國際團隊,從零做出 AI 個人化線上學習平台並設計商業模式。",
       tags: ["AI", "Web", "創業競賽"],
       demo: "https://app.notion.com/p/Portfolio-and-Certificates_Hsieh-Yun-Jhen-31ea3e08d24480c487dac8817840511f", demoLabel: "看 Portfolio" },
-    { title: "梅花鹿園數位導覽系統", desc: "Digital Guide System for Sika Deer Farm。我負責 coding、數學運算與海報製作;附成果影片與成果報告。",
+    { title: "水鹿園數位導覽系統", desc: "Digital Guide System for Sika Deer Farm。我負責 coding、數學運算與海報製作;附成果影片與成果報告。",
       tags: ["導覽系統", "專題"], demo: "https://youtu.be/qP9mNWxAPAk", demoLabel: "成果影片" },
     { title: "車牌辨識系統", desc: "License Plate Recognition System。我負責 coding、數學運算與海報製作;附成果影片。",
       tags: ["AI", "影像辨識"], demo: "https://youtu.be/NgySupmsR1Q", demoLabel: "成果影片" },

@@ -50,7 +50,7 @@
     career() {
       const tl = a => `<div class="tl">${a.map(w => `<div class="item reveal"><div class="org">${esc(w.org)}</div>
         <div>${esc(w.role)}</div><div class="period">${esc(w.period)}</div><div class="muted">${esc(w.note)}</div></div>`).join('')}</div>`;
-      main.innerHTML = `<h1>Career</h1><h2>Work</h2>${tl(S.work)}<h2>Education</h2>${tl(S.education)}
+      main.innerHTML = `<h1>Career</h1><h2>Timeline</h2>${gantt()}<h2>Work</h2>${tl(S.work)}<h2>Education</h2>${tl(S.education)}
         <h2>Certificates</h2>${S.certs.map(c => `<span class="tag">${esc(c)}</span>`).join('')}`;
     },
     projects() {
@@ -78,6 +78,33 @@
       addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('on'));
     },
   };
+
+  /* 時間軸甘特圖:一列一項,重疊的時段在垂直方向上對齊,一眼看出「實習跟在學期間」 */
+  function gantt() {
+    const Y0 = 2021, Y1 = 2028, N = (Y1 - Y0) * 12;
+    const mo = ym => { const [y, m] = ym.split('-').map(Number); return (y - Y0) * 12 + m - 1; };
+    const pct = m => (m / N * 100).toFixed(3);
+    const d = new Date(), now = (d.getFullYear() - Y0) * 12 + d.getMonth() + d.getDate() / 31;
+    const kinds = { edu: '學業', work: '實習 / 工作', prog: '專案 / 研究' };
+    const years = Array.from({ length: Y1 - Y0 }, (_, i) => Y0 + i);
+    const row = t => {
+      const a = mo(t.start);
+      if (!t.end) {
+        const x = a + .5, fut = x > now;
+        return `<div class="g-row"><div class="g-lab">${esc(t.label)}</div><div class="g-track"><i class="g-today" style="left:${pct(now)}%"></i>
+          <span class="g-dot ${t.lane} ${fut ? 'fut' : ''}" style="left:${pct(x)}%" title="${esc(t.label)} · ${t.start}"></span></div></div>`;
+      }
+      const b = mo(t.end) + 1, solid = Math.min(b, Math.max(a, now)), fut = b > now;
+      const tip = `${t.label} · ${t.start.replace('-', '/')} – ${t.end.replace('-', '/')}${t.note ? '(' + t.note + ')' : ''}`;
+      return `<div class="g-row"><div class="g-lab">${esc(t.label)}</div><div class="g-track"><i class="g-today" style="left:${pct(now)}%"></i>
+        <span class="g-bar ${t.lane}" style="left:${pct(a)}%;width:${(pct(solid) - pct(a)).toFixed(3)}%" title="${esc(tip)}"></span>
+        ${fut ? `<span class="g-bar ${t.lane} fut" style="left:${pct(Math.max(a, solid))}%;width:${(pct(b) - pct(Math.max(a, solid))).toFixed(3)}%" title="${esc(tip)}"></span>` : ''}</div></div>`;
+    };
+    return `<div class="gantt reveal"><div class="g-row g-head"><div class="g-lab"></div><div class="g-track g-years">
+        ${years.map(y => `<span style="left:${pct((y - Y0) * 12)}%">${y}</span>`).join('')}</div></div>
+      ${['edu', 'work', 'prog'].map(l => `<div class="g-lane">${kinds[l]}</div>${S.timeline.filter(t => t.lane === l).sort((a, b) => a.start.localeCompare(b.start)).map(row).join('')}`).join('')}
+      <div class="g-legend"><span><i class="g-bar edu"></i>學業</span><span><i class="g-bar work"></i>實習 / 工作</span><span><i class="g-bar prog"></i>專案 / 研究</span><span><i class="g-bar prog fut"></i>預計 / 未來</span><span><i class="g-today"></i>今天</span></div></div>`;
+  }
 
   function projectCard(p) {
     return `<div class="card hover reveal"><h3>${esc(p.title)}</h3><div class="muted">${esc(p.desc)}</div>

@@ -48,10 +48,9 @@
       stage();
     },
     career() {
-      const tl = a => `<div class="tl">${a.map(w => `<div class="item reveal"><div class="org">${esc(w.org)}</div>
-        <div>${esc(w.role)}</div><div class="period">${esc(w.period)}</div><div class="muted">${esc(w.note)}</div></div>`).join('')}</div>`;
-      main.innerHTML = `<h1>Career</h1><h2>Timeline</h2>${gantt()}<h2>Work</h2>${tl(S.work)}<h2>Education</h2>${tl(S.education)}
+      main.innerHTML = `<h1>Career Timeline</h1>${careerTimeline()}
         <h2>Certificates</h2>${S.certs.map(c => `<span class="tag">${esc(c)}</span>`).join('')}`;
+      careerInit();
     },
     projects() {
       main.innerHTML = `<h1>Projects</h1><div class="grid">${S.projects.map(projectCard).join('')}</div>`;
@@ -79,31 +78,104 @@
     },
   };
 
-  /* 時間軸甘特圖:一列一項,重疊的時段在垂直方向上對齊,一眼看出「實習跟在學期間」 */
-  function gantt() {
-    const Y0 = 2021, Y1 = 2028, N = (Y1 - Y0) * 12;
-    const mo = ym => { const [y, m] = ym.split('-').map(Number); return (y - Y0) * 12 + m - 1; };
-    const pct = m => (m / N * 100).toFixed(3);
-    const d = new Date(), now = (d.getFullYear() - Y0) * 12 + d.getMonth() + d.getDate() / 31;
-    const kinds = { edu: '學業', work: '實習 / 工作', prog: '專案 / 研究' };
-    const years = Array.from({ length: Y1 - Y0 }, (_, i) => Y0 + i);
-    const row = t => {
-      const a = mo(t.start);
-      if (!t.end) {
-        const x = a + .5, fut = x > now;
-        return `<div class="g-row"><div class="g-lab">${esc(t.label)}</div><div class="g-track"><i class="g-today" style="left:${pct(now)}%"></i>
-          <span class="g-dot ${t.lane} ${fut ? 'fut' : ''}" style="left:${pct(x)}%" title="${esc(t.label)} · ${t.start}"></span></div></div>`;
-      }
-      const b = mo(t.end) + 1, solid = Math.min(b, Math.max(a, now)), fut = b > now;
-      const tip = `${t.label} · ${t.start.replace('-', '/')} – ${t.end.replace('-', '/')}${t.note ? '(' + t.note + ')' : ''}`;
-      return `<div class="g-row"><div class="g-lab">${esc(t.label)}</div><div class="g-track"><i class="g-today" style="left:${pct(now)}%"></i>
-        <span class="g-bar ${t.lane}" style="left:${pct(a)}%;width:${(pct(solid) - pct(a)).toFixed(3)}%" title="${esc(tip)}"></span>
-        ${fut ? `<span class="g-bar ${t.lane} fut" style="left:${pct(Math.max(a, solid))}%;width:${(pct(b) - pct(Math.max(a, solid))).toFixed(3)}%" title="${esc(tip)}"></span>` : ''}</div></div>`;
-    };
-    return `<div class="gantt reveal"><div class="g-row g-head"><div class="g-lab"></div><div class="g-track g-years">
-        ${years.map(y => `<span style="left:${pct((y - Y0) * 12)}%">${y}</span>`).join('')}</div></div>
-      ${['edu', 'work', 'prog'].map(l => `<div class="g-lane">${kinds[l]}</div>${S.timeline.filter(t => t.lane === l).sort((a, b) => a.start.localeCompare(b.start)).map(row).join('')}`).join('')}
-      <div class="g-legend"><span><i class="g-bar edu"></i>學業</span><span><i class="g-bar work"></i>實習 / 工作</span><span><i class="g-bar prog"></i>專案 / 研究</span><span><i class="g-bar prog fut"></i>預計 / 未來</span><span><i class="g-today"></i>今天</span></div></div>`;
+  /* ---------- 職涯時間軸:左邊日期、軌道線分岔合併表示時間重疊、右邊卡片 ---------- */
+  const MO = ym => { const [y, m] = ym.split('-').map(Number); return y * 12 + m - 1; };
+  const NOW = (() => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); })();
+  const ymFmt = ym => ym.replace('-', '.');
+  const dur = (a, b) => { const n = MO(b) - MO(a) + 1, y = Math.floor(n / 12), m = n % 12; return (y ? y + 'y' : '') + (y && m ? ' ' : '') + (m ? m + 'm' : ''); };
+  const TYPES = { work: 'Work', edu: 'Education', pub: 'Publication' };
+
+  function careerTimeline() {
+    const items = [...S.career].sort((a, b) => MO(b.start) - MO(a.start));
+    const nowYM = `${Math.floor(NOW / 12)}-${String(NOW % 12 + 1).padStart(2, '0')}`;
+    let rows = '', placedNow = false;
+    const nowRow = () => `<div class="ct-row ct-now" data-m="${NOW}"><div class="ct-date">${ymFmt(nowYM)}</div><div class="ct-cell"></div><div class="ct-gap"></div></div>`;
+    items.forEach((it, i) => {
+      if (!placedNow && MO(it.start) <= NOW) { rows += nowRow(); placedNow = true; }
+      const ongoing = it.end && MO(it.end) >= NOW && MO(it.start) <= NOW;
+      const range = it.end ? `${it.start.replace('-', '/')} – ${it.end.replace('-', '/')}${it.note ? '(' + it.note + ')' : ''}` : it.start.replace('-', '/');
+      rows += `<div class="ct-row" data-i="${i}" data-type="${it.type}" data-m="${MO(it.start)}" ${it.end ? `data-e="${MO(it.end)}"` : ''}>
+        <div class="ct-date">${ymFmt(it.start)}</div><div class="ct-cell"></div>
+        <div class="ct-card ${it.upcoming ? 'up' : ''}">
+          <div class="ct-top"><span class="ct-tag ${it.type}">${TYPES[it.type]}</span>
+            ${it.end ? `<span class="ct-dur">${dur(it.start, it.end)}</span>` : ''}${ongoing ? '<span class="ct-dur on">進行中</span>' : ''}${it.upcoming ? '<span class="ct-dur on">即將</span>' : ''}
+            <span class="ct-range">${esc(range)}</span></div>
+          <div class="ct-main"><div class="ct-badge" style="background:${it.color}">${esc(it.badge)}</div>
+            <div><div class="ct-org">${esc(it.org)}</div><div class="ct-role">${esc(it.role)}</div></div></div>
+          <ul>${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div></div>`;
+    });
+    if (!placedNow) rows += nowRow();
+    const cnt = t => items.filter(x => t === 'all' || x.type === t).length;
+    return `<div class="ct" id="ct"><div class="ct-bar"><div class="ct-chips">
+        ${['all', 'work', 'edu', 'pub'].map(t => `<button data-f="${t}" class="${t === 'all' ? 'on' : ''}">${t === 'all' ? 'All' : TYPES[t] + (t === 'pub' ? 's' : '')} <b>${cnt(t)}</b></button>`).join('')}</div>
+        <div class="ct-legend"><span><i class="edu"></i>Education</span><span><i class="work"></i>Work</span><span><i class="pub dot"></i>Publication</span></div></div>
+      <div class="ct-body" id="ctBody"><svg class="ct-svg" id="ctSvg" aria-hidden="true"></svg>${rows}</div></div>`;
+  }
+
+  function careerInit() {
+    const body = $('#ctBody'), svg = $('#ctSvg'), css = getComputedStyle(document.documentElement);
+    let filter = 'all';
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e; };
+
+    function draw() {
+      svg.innerHTML = '';
+      const rows = [...body.querySelectorAll('.ct-row')].filter(r => r.style.display !== 'none');
+      const first = rows[0]; if (!first) return;
+      const bodyBox = body.getBoundingClientRect(), cellW = first.querySelector('.ct-cell').getBoundingClientRect();
+      const x0 = cellW.left - bodyBox.left + 10, railW = cellW.width;
+      const pts = rows.map(r => {
+        const d = r.querySelector('.ct-date').getBoundingClientRect();
+        return { r, m: +r.dataset.m, e: r.dataset.e ? +r.dataset.e : null, type: r.dataset.type || 'now', y: d.top - bodyBox.top + d.height / 2 };
+      });
+      svg.setAttribute('width', body.clientWidth); svg.setAttribute('height', body.clientHeight);
+      const yAt = m => {                       // 依月份在相鄰日期點之間內插 y
+        if (m >= pts[0].m) return pts[0].y;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          if (m <= a.m && m >= b.m) return a.m === b.m ? a.y : a.y + (a.m - m) / (a.m - b.m) * (b.y - a.y);
+        }
+        return pts[pts.length - 1].y;
+      };
+      // 區間分軌:學業在內側、工作在外側,時間重疊的放到不同軌道
+      const lanes = { edu: [], work: [] }, laneOf = new Map();
+      pts.filter(p => p.e !== null).sort((a, b) => a.m - b.m).forEach(p => {
+        const L = lanes[p.type]; let k = L.findIndex(end => end < p.m); if (k < 0) { k = L.length; L.push(0); } L[k] = Math.min(p.e, 1e9) ; laneOf.set(p, k);
+      });
+      const nEdu = Math.max(lanes.edu.length, 1), total = nEdu + Math.max(lanes.work.length, 0);
+      const gap = Math.min(22, (railW - 16) / Math.max(total, 1));
+      const C = { edu: '#5b4bd1', work: '#2f8f7b', pub: '#d9822b', line: css.getPropertyValue('--line') };
+      const laneX = (type, k) => x0 + gap * (1 + (type === 'edu' ? k : nEdu + k));
+      el('line', { x1: x0, x2: x0, y1: pts[0].y - 10, y2: pts[pts.length - 1].y + 10, stroke: C.line, 'stroke-width': 3, 'stroke-linecap': 'round' });
+      pts.filter(p => p.e !== null).forEach(p => {
+        const x = laneX(p.type, laneOf.get(p)), ys = p.y, ye = p.e >= NOW ? pts.find(q => q.type === 'now').y : yAt(p.e);
+        const color = C[p.type];
+        if (ys - ye > 4) {
+          const R = Math.min(16, (ys - ye) / 2);
+          el('path', { d: `M${x0} ${ye} C${x0} ${ye + R * .6} ${x} ${ye + R * .4} ${x} ${ye + R} L${x} ${ys - R} C${x} ${ys - R * .4} ${x0} ${ys - R * .6} ${x0} ${ys}`,
+            fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round' });
+        }
+        if (p.e >= NOW) el('circle', { cx: x0, cy: ye, r: 5, fill: css.getPropertyValue('--card'), stroke: color, 'stroke-width': 2.5 });
+      });
+      pts.forEach(p => {
+        if (p.type === 'now') return;
+        const color = C[p.type], x = x0;
+        el('line', { x1: x + 6, x2: x0 + railW - 2, y1: p.y, y2: p.y, stroke: p.type === 'pub' ? C.pub : C.line, 'stroke-width': 1.5, 'stroke-dasharray': p.type === 'pub' ? '' : '2 3', opacity: p.type === 'pub' ? .5 : 1 });
+        if (p.type === 'pub') el('circle', { cx: x, cy: p.y, r: 9, fill: C.pub, opacity: .18 });
+        el('circle', { cx: x, cy: p.y, r: p.type === 'pub' ? 5.5 : 4.5, fill: color });
+      });
+    }
+
+    $('#ct').addEventListener('click', e => {
+      const b = e.target.closest('.ct-chips button'); if (!b) return;
+      filter = b.dataset.f;
+      document.querySelectorAll('.ct-chips button').forEach(x => x.classList.toggle('on', x === b));
+      body.querySelectorAll('.ct-row[data-type]').forEach(r => { r.style.display = filter === 'all' || r.dataset.type === filter ? '' : 'none'; });
+      draw();
+    });
+    new ResizeObserver(draw).observe(body);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    draw();
   }
 
   function projectCard(p) {
